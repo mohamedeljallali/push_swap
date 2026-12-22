@@ -6,93 +6,40 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:44:29 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/20 20:52:24 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:42:57 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-#include "libft.h"
 #include "push_swap.h"
 #include "stdio.h"
 
-int	ft_checkdup_num(t_list *list, int n)
-{
-	while (list)
-	{
-		if (n == list->content)
-			return (0);
-		list = list->next;
-	}
-	return (1);
-}
-
-void	ft_flags(char **flag)
-{	
-	flag[0] = "--bench";
-	flag[1] = "--simple";
-	flag[2] = "--medium";
-	flag[3] = "--complex";
-	flag[4] = "--adaptive";
-}
-
-int	ft_check_flag(char *arg)
-{
-	char	*flags[5];
-	int		i;
-
-	i = 0;
-	ft_flags(flags);
-	while (i < 5)
-	{
-		if (!ft_strcmp(flags[i], arg))
-		{
-			if (!ft_strcmp(flags[0], arg))
-				return (2);
-			return (1);
-		}
-		i++;
-	}
-	return (0);
-}
-
-int ft_check_flag_dup(char **arg)
-{
-	if (ft_check_flag(*arg) && ft_check_flag(*(arg + 1)))
-	{
-		if (!ft_strcmp(*arg, *(arg + 1)))
-			return (1);
-		if (ft_check_flag(*arg) == ft_check_flag(*(arg + 1)))
-			return (1);
-	}
-	else
-		return (1);
-	return (0);
-}
-
 int	main(int ac, char **av)
 {
-	int i = 1;
-	int j;
-	char **nums;
-	long nb;
-	t_list *head;
+	int		i;
+	int		j;
+	char	**nums;
+	long	nb;
+	t_list	*head;
+	t_store *set;
 
 	if (ac == 1)
 	{
 		ft_printf("ERROR\n");
 		return (-1);
 	}
+	i = 1;
 	head = NULL;
+	set = malloc(sizeof(t_store));
 	while (av[i])
 	{
-		//check flags
-		if (i == 1 && (ft_check_flag(av[i])))
+		// check flags
+		if (i == 1 && ft_check_flag(set, av[i]))
 		{
-			if (!ft_check_flag_dup(av + 1) && av[i + 1] && av[1 + 2])
+			if (av[i + 1] && av[1 + 2] && !ft_check_flag_dup(set, &av[i]))
 				i += 2;
 			else
 			{
-				if (av[i + 1])				
+				if (av[i + 1])
 					i++;
 			}
 		}

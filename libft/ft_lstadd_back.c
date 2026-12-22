@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 22:01:11 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/18 14:17:18 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:52:28 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,6 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 		return ;
 	}
 	last = ft_lstlast(*lst);
-	// new->prev = last;
+	new->prev = last;
 	last->next = new;
 }
