@@ -18,10 +18,16 @@ int	main(int ac, char **av)
 		return (1);
 	}
 	set->start = list;
+	set->tail = ft_lstlast(list);
+	set->size = ft_lstsize(list);
+	list = set->start;
+	//start implement algorithme:
+	
     while (list)
     {
 		ft_printf("Index: %i | Number: %i\n", list->position, list->content);
 		list = list->next;
     }
+
 	ft_printf("\n");
 }
