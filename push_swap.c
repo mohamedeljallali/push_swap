@@ -88,7 +88,7 @@ int	main(int ac, char **av)
 		//check flags
 		if (i == 1 && (ft_check_flag(av[i])))
 		{
-			if (!ft_check_flag_dup(av + 1) && av[i + 1] && av[1 + 2])
+			if (av[i + 1] && av[1 + 2] && !ft_check_flag_dup(av + 1))
 				i += 2;
 			else
 			{
