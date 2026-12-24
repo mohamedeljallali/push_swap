@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:16:01 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/22 17:21:09 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:00:57 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ int	ft_checkdup_num(t_list *list, int n)
 
 int	ft_check_flag(t_store *set, char *arg)
 {
-	set->is_bench = 0;
 	if (!ft_strcmp("--bench", arg))
 		set->is_bench = 1;
 	else if (!ft_strcmp("--simple", arg))
@@ -48,6 +47,7 @@ int	ft_check_flag_dup(t_store *set, char **arg)
 
 	flag_1 = ft_check_flag(set, *arg);
 	flag_2 = ft_check_flag(set, *(arg + 1));
+	
 	if (flag_1 && flag_2)
 	{
 		if (!ft_strcmp(*arg, *(arg + 1)))

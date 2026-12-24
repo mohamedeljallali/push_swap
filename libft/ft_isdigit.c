@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 19:09:24 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/20 19:12:13 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:14:03 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ static int ft_check(char c)
 
 int ft_isdigit(char *str)
 {
+    if (*str == '-')
+        str++;
     while (*str)
     {
         if (!ft_check(*str))
