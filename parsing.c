@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:44:29 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/24 16:30:01 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 12:33:06 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	ft_add_number(char *str, t_list **head)
 	return (1);
 }
 
-t_list	*parsing(int ac, char **av, t_store *set)
+t_list	*parsing(int ac, char **av, t_algo_data *store_info)
 {
 	int		i;
 	int		j;
@@ -38,12 +38,12 @@ t_list	*parsing(int ac, char **av, t_store *set)
 		return (NULL);
 	i = 1;
 	head = NULL;
-	set->is_bench = 0;
+	store_info->is_bench = 0;
 	while (av[i])
 	{
-		if (i == 1 && ft_check_flag(set, av[i]))
+		if (i == 1 && ft_check_flag(store_info, av[i]))
 		{
-			if (av[i + 1] && av[i + 2] && !ft_check_flag_dup(set, &av[i]))
+			if (av[i + 1] && av[i + 2] && !ft_check_flag_dup(store_info, &av[i]))
 				i += 2;
 			else
 			{
