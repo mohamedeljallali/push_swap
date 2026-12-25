@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 12:08:46 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/25 12:36:17 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:35:36 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,40 +27,27 @@ void	ft_init(t_ops *ops)
 	ops->rrr = 0;
 }
 
-// void	ft_algo(char flag, t_list *stack_a, t_algo_data *set)
-// {
-// 	if (flag == 's')
-// 		ft_selection_sort(set, stack_a);
-// }
-
 int	main(int ac, char **av)
 {
 	t_list		*stack_a;
-	t_algo_data	*store_info;
-	t_ops		*ops;
+	t_algo_data	store_info;
+	t_ops		ops;
 
-	store_info = malloc(sizeof(t_algo_data));
-	if (!store_info)
-	{
-		ft_printf("Error\n");
-		return (1);
-	}
-	stack_a = parsing(ac, av, store_info);
+	stack_a = parsing(ac, av, &store_info);
 	if (!stack_a)
 	{
 		ft_printf("Error\n");
 		return (1);
 	}
-	ops = malloc(sizeof(t_ops));
-	if (!ops)
-		return (1);
-	ft_init(ops);
-	store_info->size = ft_lstsize(stack_a);
+	ft_init(&ops);
+	store_info.size = ft_lstsize(stack_a);
 	// start implement algorithme:
+	ft_selection_sort(&stack_a, &store_info, &ops);
 	while (stack_a)
 	{
 		ft_printf("%i ", stack_a->content);
 		stack_a = stack_a->next;
 	}
+
 	ft_printf("\n");
 }

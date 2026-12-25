@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:45:02 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/25 12:35:15 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:34:27 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,25 @@ typedef struct s_ops
 }			t_ops;
 
 t_list		*parsing(int ac, char **av, t_algo_data *set);
+int			ft_isnumber(char *str);
 int			ft_checkdup_num(t_list *list, int n);
 void		ft_flags(char **flag);
 int			ft_check_flag(t_algo_data *set, char *arg);
 int			ft_check_flag_dup(t_algo_data *set, char **arg);
 void		ft_pos(t_list *list);
-void	ft_selection_sort(t_list *list, t_algo_data *set);
+void		ft_selection_sort(t_list **stack_a, t_algo_data *data, t_ops *ops);
+// operations:
 
+void		ft_sa(t_list **a, t_ops *ops);
+void		ft_sb(t_list **b, t_ops *ops);
+void		ft_ss(t_list **a, t_list **b, t_ops *ops);
+void		ft_pa(t_list **a, t_list **b, t_ops *ops);
+void		ft_pb(t_list **a, t_list **b, t_ops *ops);
+void		ft_ra(t_list **a, t_ops *ops);
+void		ft_rb(t_list **b, t_ops *ops);
+void		ft_rr(t_list **a, t_list **b, t_ops *ops);
+void		ft_rra(t_list **a, t_ops *ops);
+void		ft_rrb(t_list **b, t_ops *ops);
+void		ft_rrr(t_list **a, t_list **b, t_ops *ops);
 
 #endif
