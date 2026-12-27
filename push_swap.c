@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 12:08:46 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/25 22:35:36 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:39:18 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,12 @@ void	ft_init(t_ops *ops)
 	ops->rrr = 0;
 }
 
+// void	ft_algorithme(t_list stack, t_algo_data *data, t_ops *ops)
+// {
+// 	if (data->flag == 's')
+// 		ft_selection_sort(&stack, &data, &ops);
+// }
+
 int	main(int ac, char **av)
 {
 	t_list		*stack_a;
@@ -43,11 +49,10 @@ int	main(int ac, char **av)
 	store_info.size = ft_lstsize(stack_a);
 	// start implement algorithme:
 	ft_selection_sort(&stack_a, &store_info, &ops);
-	while (stack_a)
-	{
-		ft_printf("%i ", stack_a->content);
-		stack_a = stack_a->next;
-	}
-
-	ft_printf("\n");
+	// while (stack_a)
+	// {
+	// 	ft_printf("%i ", stack_a->content);
+	// 	stack_a = stack_a->next;
+	// }
+	// ft_printf("\n");
 }
