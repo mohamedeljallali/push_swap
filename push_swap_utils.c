@@ -6,11 +6,24 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:16:01 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/24 15:00:57 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 20:50:13 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ft_isnumber(char *str)
+{
+	if (*str == '-' || *str == '+')
+		str++;
+	while (*str)
+	{
+		if (!(*str >= '0' && *str <= '9'))
+			return (0);
+		str++;
+	}
+	return (1);
+}
 
 int	ft_checkdup_num(t_list *list, int n)
 {
@@ -23,39 +36,55 @@ int	ft_checkdup_num(t_list *list, int n)
 	return (1);
 }
 
-int	ft_check_flag(t_store *set, char *arg)
+int	ft_check_flag(t_algo_data *data, char *arg)
 {
+	data->flag = 0;
 	if (!ft_strcmp("--bench", arg))
-		set->is_bench = 1;
+	{
+		data->is_bench = 1;
+		return (1);
+	}
 	else if (!ft_strcmp("--simple", arg))
-		set->flag = 's';
+		data->flag = 's';
 	else if (!ft_strcmp("--medium", arg))
-		set->flag = 'm';
+		data->flag = 'm';
 	else if (!ft_strcmp("--complex", arg))
-		set->flag = 'c';
+		data->flag = 'c';
 	else if (!ft_strcmp("--adaptive", arg))
-		set->flag = 'a';
+		data->flag = 'a';
 	else
 		return (0);
 	return (1);
 }
 
-int	ft_check_flag_dup(t_store *set, char **arg)
+int	ft_check_flag_dup(t_algo_data *data, char **arg)
 {
 	int	flag_1;
 	int	flag_2;
 
-	flag_1 = ft_check_flag(set, *arg);
-	flag_2 = ft_check_flag(set, *(arg + 1));
-	
+	flag_1 = ft_check_flag(data, *arg);
+	flag_2 = ft_check_flag(data, *(arg + 1));
 	if (flag_1 && flag_2)
 	{
 		if (!ft_strcmp(*arg, *(arg + 1)))
 			return (1);
-		if (!set->is_bench && flag_1 == flag_2)
+		if (!data->is_bench && flag_1 == flag_2)
 			return (1);
 	}
 	else
 		return (1);
 	return (0);
+}
+
+void	ft_pos(t_list *list)
+{
+	int	pos;
+
+	pos = 0;
+	while (list)
+	{
+		list->position = pos;
+		pos++;
+		list = list->next;
+	}
 }
