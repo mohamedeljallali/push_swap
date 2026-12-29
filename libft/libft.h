@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdguerm <abdguerm@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 13:02:26 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/25 18:40:08 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 17:34:05 by abdguerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ typedef struct s_list
 	int				content;
 	struct s_list	*next;
 	struct s_list	*prev;
+	int rank;
 	int position;
 }					t_list;
 

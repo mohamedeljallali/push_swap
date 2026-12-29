@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdguerm <abdguerm@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 17:34:29 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/24 16:14:46 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 17:35:15 by abdguerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ t_list	*ft_lstnew(int content)
 	node->content = content;
 	node->next = NULL;
 	node->prev = NULL;
+	node->rank = -1; 
 	node->position = pos++;
 	return (node);
 }

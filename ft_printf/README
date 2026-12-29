@@ -1,0 +1,61 @@
+*This project has been created as part of the 42 curriculum by abdguerm.*
+
+# ft_printf
+
+## Description
+
+The `ft_printf` project consists of recreating the standard C `printf()` function. The goal is to understand variadic functions in C and how formatted output works.
+
+My library implements the following conversions:
+
+- `%c` – Print a character.
+- `%s` – Print a string.
+- `%p` – Print a pointer in hexadecimal.
+- `%d` and `%i` – Print signed integers.
+- `%u` – Print unsigned integers.
+- `%x` and `%X` – Print hexadecimal numbers.
+- `%%` – Print a percent sign.
+
+## Instructions
+
+Compile the library:
+
+```bash
+make
+```
+
+This creates `libftprintf.a` at the root of the repository.
+
+Other Makefile commands:
+
+```bash
+make clean   # Remove object files
+make fclean  # Remove object files and library
+make re      # Recompile everything
+```
+
+To use the library, include `ft_printf.h` and compile your program with:
+
+```bash
+cc main.c -L. -lftprintf -o program
+```
+
+## Technical Choices
+
+The implementation uses a format-string parsing loop to identify conversion specifiers. A dispatcher function selects the appropriate printing function.
+
+Variadic arguments are managed using `va_list`, `va_start`, `va_arg`, and `va_end`.
+
+For decimal numbers, the program extracts digits using division and modulo operations. For hexadecimal numbers, it stores the remainders in a temporary character buffer and prints them in reverse order.
+
+No dynamic data structure is required. A fixed-size buffer is used for hexadecimal conversion.
+
+## Resources
+
+- `man 3 printf` – Standard printf documentation.
+- `man 3 stdarg` – Variadic functions in C.
+- `man 2 write` – Write system call documentation.
+- [cppreference – Variadic arguments](https://en.cppreference.com/w/c/variadic)
+- [cppreference – printf](https://en.cppreference.com/w/c/io/fprintf)
+
+**AI Usage:** AI was used as a learning and debugging assistant to understand variadic functions (`va_list`, `va_start`, `va_arg`, and `va_end`), review the implementation, identify potential bugs, and discuss testing strategies. The project implementation and final decisions were reviewed and developed by me.

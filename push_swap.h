@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdguerm <abdguerm@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:45:02 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/25 22:34:27 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/29 14:29:39 by abdguerm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # define INT_MIN -2147483648
 # define INT_MAX 2147483647
 
-typedef struct s_algo_data
+typedef struct s_list_data
 {
 	int		is_bench;
 	char	flag;
@@ -52,16 +52,15 @@ void		ft_pos(t_list *list);
 void		ft_selection_sort(t_list **stack_a, t_algo_data *data, t_ops *ops);
 // operations:
 
-void		ft_sa(t_list **a, t_ops *ops);
-void		ft_sb(t_list **b, t_ops *ops);
-void		ft_ss(t_list **a, t_list **b, t_ops *ops);
-void		ft_pa(t_list **a, t_list **b, t_ops *ops);
-void		ft_pb(t_list **a, t_list **b, t_ops *ops);
-void		ft_ra(t_list **a, t_ops *ops);
-void		ft_rb(t_list **b, t_ops *ops);
-void		ft_rr(t_list **a, t_list **b, t_ops *ops);
-void		ft_rra(t_list **a, t_ops *ops);
-void		ft_rrb(t_list **b, t_ops *ops);
-void		ft_rrr(t_list **a, t_list **b, t_ops *ops);
-
+void	pa(t_list **a, t_list **b);
+void	pb(t_list **a, t_list **b);
+void	ra(t_list **a);
+void	rb(t_list **b);
+void	rr(t_list **a, t_list **b);
+void	rra(t_list **a);
+void	rrb(t_list **b);
+void	rrr(t_list **a, t_list **b);
+void	sa(t_list *a);
+void	sb(t_list *b);
+void	ss(t_list *a, t_list *b);
 #endif
