@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:45:02 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/30 18:12:55 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 22:35:50 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void		ft_pos(t_list *list);
 
 // Desorder
 
-double	compute_disorder(t_list *stack);
+double		compute_disorder(t_list *stack);
 
 // Algorithme
 
@@ -72,5 +72,8 @@ void		ft_rr(t_list **a, t_list **b, t_ops *ops);
 void		ft_rra(t_list **a, t_ops *ops);
 void		ft_rrb(t_list **b, t_ops *ops);
 void		ft_rrr(t_list **a, t_list **b, t_ops *ops);
+
+// Bench
+void		bench(t_algo_data data, t_ops ops);
 
 #endif
