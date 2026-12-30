@@ -6,13 +6,13 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 20:06:04 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/27 23:03:01 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 13:51:10 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void		ft_selection_sort(t_list **stack_a, t_algo_data *data, t_ops *ops)
+void		ft_selection_sort(t_list **stack_a, t_algo_data data, t_ops *ops)
 {
 	int size;
 	int i;
@@ -20,7 +20,7 @@ void		ft_selection_sort(t_list **stack_a, t_algo_data *data, t_ops *ops)
 	t_list *min;
 	t_list *head;
 	
-	size = data->size;
+	size = data.size;
 	stack_b = NULL;
 	while (size > 1)
 	{

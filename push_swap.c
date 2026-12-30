@@ -6,13 +6,13 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 12:08:46 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/26 11:39:18 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 17:05:01 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_init(t_ops *ops)
+void	ft_init(t_ops *ops, t_list *stack)
 {
 	ops->sa = 0;
 	ops->sb = 0;
@@ -45,10 +45,13 @@ int	main(int ac, char **av)
 		ft_printf("Error\n");
 		return (1);
 	}
-	ft_init(&ops);
+	if (!store_info.flag)
+		store_info.flag = 'a';
+	ft_init(&ops, stack_a);
 	store_info.size = ft_lstsize(stack_a);
 	// start implement algorithme:
-	ft_selection_sort(&stack_a, &store_info, &ops);
+	// ft_selection_sort(&stack_a, store_info, &ops);
+	ft_radix_sort(&stack_a, store_info, &ops);
 	// while (stack_a)
 	// {
 	// 	ft_printf("%i ", stack_a->content);

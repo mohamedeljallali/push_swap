@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 13:02:26 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/25 18:40:08 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/29 21:39:21 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ typedef struct s_list
 	struct s_list	*next;
 	struct s_list	*prev;
 	int position;
+	int rank;
 }					t_list;
 
 t_list				*ft_lstnew(int content);
