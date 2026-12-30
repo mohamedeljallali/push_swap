@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 12:08:46 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/30 17:05:01 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:38:57 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,11 +51,11 @@ int	main(int ac, char **av)
 	store_info.size = ft_lstsize(stack_a);
 	// start implement algorithme:
 	// ft_selection_sort(&stack_a, store_info, &ops);
-	ft_radix_sort(&stack_a, store_info, &ops);
-	// while (stack_a)
-	// {
-	// 	ft_printf("%i ", stack_a->content);
-	// 	stack_a = stack_a->next;
-	// }
-	// ft_printf("\n");
+	// ft_radix_sort(&stack_a, store_info, &ops);
+	while (stack_a)
+	{
+		ft_printf("%i ", stack_a->content);
+		stack_a = stack_a->next;
+	}
+	ft_printf("\n");
 }

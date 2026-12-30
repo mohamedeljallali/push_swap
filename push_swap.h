@@ -6,7 +6,7 @@
 /*   By: meljalla <meljalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:45:02 by meljalla          #+#    #+#             */
-/*   Updated: 2026/12/30 16:05:06 by meljalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:12:55 by meljalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,10 @@ void		ft_flags(char **flag);
 int			ft_check_flag(t_algo_data *set, char *arg);
 int			ft_check_flag_dup(t_algo_data *set, char **arg);
 void		ft_pos(t_list *list);
+
+// Desorder
+
+double	compute_disorder(t_list *stack);
 
 // Algorithme
 
